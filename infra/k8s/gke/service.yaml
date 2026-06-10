@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: legendary-boyd-2093c7413a-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: legendary-boyd-2093c7413a
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: NodePort

@@ -1,0 +1,16 @@
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: legendary-boyd-2093c7413a-hc
+  namespace: apps-release
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        port: 8080
+        requestPath: /docs
+  targetRef:
+    group: ""
+    kind: Service
+    name: legendary-boyd-2093c7413a-srv

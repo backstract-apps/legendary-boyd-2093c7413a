@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: legendary-boyd-2093c7413a-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-a023e3-coll-a006cc208d2a4a46b1a8204ec9990cee/ # e.g. /infallible-naveen-... legendary-boyd-2093c7413a/
+  scaleTargetRef:
+    name: legendary-boyd-2093c7413a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: legendary-boyd-2093c7413a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
